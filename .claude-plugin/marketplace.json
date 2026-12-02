@@ -1,0 +1,14 @@
+{
+  "name": "java-spring-boot-agent-skills",
+  "description": "Agent skills for writing, reviewing, testing and shipping Java and Spring Boot code.",
+  "owner": {
+    "name": "Anirudh Jwala"
+  },
+  "plugins": [
+    {
+      "name": "java-spring-boot-agent-skills",
+      "source": "./",
+      "description": "Agent skills for Java and Spring Boot: design rules, Spring Boot, JPA and SQL, APIs, microservices, Docker, Kubernetes and AWS deployment, codebase maps, audits and mutation-tested tests."
+    }
+  ]
+}

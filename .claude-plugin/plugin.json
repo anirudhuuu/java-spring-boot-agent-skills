@@ -1,0 +1,10 @@
+{
+  "name": "java-spring-boot-agent-skills",
+  "description": "Agent skills for Java and Spring Boot: design rules, Spring Boot, JPA and SQL, APIs, microservices, Docker, Kubernetes and AWS deployment, codebase maps, audits and mutation-tested tests.",
+  "version": "1.0.0",
+  "author": { "name": "Anirudh Jwala" },
+  "repository": "https://github.com/anirudhuuu/java-spring-boot-agent-skills",
+  "homepage": "https://github.com/anirudhuuu/java-spring-boot-agent-skills",
+  "license": "MIT",
+  "keywords": ["java", "spring-boot", "agent-skills", "claude-code", "jpa", "hibernate", "microservices", "testing", "kubernetes", "aws"]
+}
