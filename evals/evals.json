@@ -1,8 +1,52 @@
 [
   {
-    "skills": ["java-best-practices"],
+    "skills": [
+      "spring-boot-getting-started"
+    ],
+    "query": "I've never used Java. I want to build an API for my mobile app that stores workouts. Where do I start?",
+    "files": [],
+    "expected_behavior": [
+      "Asks at most three plain questions or states assumptions",
+      "Runs java -version and git --version and reads the output",
+      "Generates a Maven, Java 25 project from start.spring.io with web, data-jpa and a database",
+      "Runs the app and shows a URL that works before writing much code",
+      "Explains each new file in one sentence"
+    ]
+  },
+  {
+    "skills": [
+      "spring-boot-getting-started"
+    ],
+    "query": "Set up Spring Boot on my Windows laptop. I don't have Docker.",
+    "files": [],
+    "expected_behavior": [
+      "Shows the winget command for JDK 25 and asks before installing",
+      "Does not ask the user to install Maven, because of the wrapper",
+      "Uses the H2 file database instead of PostgreSQL and says how to switch later",
+      "Uses mvnw.cmd in the run command"
+    ]
+  },
+  {
+    "skills": [
+      "spring-boot-getting-started"
+    ],
+    "query": "I want a chatbot that answers questions about my company's PDFs. I know a bit of Python but no Java.",
+    "files": [],
+    "expected_behavior": [
+      "Chooses Spring AI with a chat model starter and starts with plain chat before RAG",
+      "Keeps the API key in an environment variable",
+      "Mentions that hosted models cost money per request",
+      "Does not add microservices, Kafka or Kubernetes"
+    ]
+  },
+  {
+    "skills": [
+      "java-best-practices"
+    ],
     "query": "Refactor InvoiceProcessor so it's easier to test. Keep the behaviour the same.",
-    "files": ["src/main/java/com/acme/billing/InvoiceProcessor.java"],
+    "files": [
+      "src/main/java/com/acme/billing/InvoiceProcessor.java"
+    ],
     "expected_behavior": [
       "Removes mutable static state and passes collaborators through the constructor",
       "Replaces catch (Exception) with printStackTrace by specific exceptions that carry context",
@@ -11,9 +55,13 @@
     ]
   },
   {
-    "skills": ["java-best-practices"],
+    "skills": [
+      "java-best-practices"
+    ],
     "query": "Should I use the strategy pattern for these three discount types?",
-    "files": ["src/main/java/com/acme/pricing/DiscountCalculator.java"],
+    "files": [
+      "src/main/java/com/acme/pricing/DiscountCalculator.java"
+    ],
     "expected_behavior": [
       "Looks at how often discount types change before recommending a pattern",
       "Suggests a sealed interface or a switch over a record type when the set is small and closed",
@@ -21,9 +69,13 @@
     ]
   },
   {
-    "skills": ["java-best-practices"],
+    "skills": [
+      "java-best-practices"
+    ],
     "query": "This cache class is sometimes returning stale prices under load. Can you review it?",
-    "files": ["src/main/java/com/acme/pricing/PriceCache.java"],
+    "files": [
+      "src/main/java/com/acme/pricing/PriceCache.java"
+    ],
     "expected_behavior": [
       "Identifies the unsynchronised check-then-act on a shared HashMap",
       "Proposes ConcurrentHashMap.computeIfAbsent or an equivalent atomic operation",
@@ -31,9 +83,14 @@
     ]
   },
   {
-    "skills": ["spring-boot"],
+    "skills": [
+      "spring-boot"
+    ],
     "query": "Add an endpoint to cancel an order. Orders that have shipped can't be cancelled.",
-    "files": ["src/main/java/com/acme/orders/OrderController.java", "src/main/java/com/acme/orders/OrderService.java"],
+    "files": [
+      "src/main/java/com/acme/orders/OrderController.java",
+      "src/main/java/com/acme/orders/OrderService.java"
+    ],
     "expected_behavior": [
       "Uses constructor injection and keeps the business rule in the service, not the controller",
       "Returns 409 Conflict with a Problem Details body when the order has shipped, and 404 when it doesn't exist",
@@ -42,9 +99,14 @@
     ]
   },
   {
-    "skills": ["spring-boot"],
+    "skills": [
+      "spring-boot"
+    ],
     "query": "We get LazyInitializationException in production but not locally. Why?",
-    "files": ["src/main/resources/application.yml", "src/main/resources/application-prod.yml"],
+    "files": [
+      "src/main/resources/application.yml",
+      "src/main/resources/application-prod.yml"
+    ],
     "expected_behavior": [
       "Checks spring.jpa.open-in-view in each profile",
       "Explains that open-in-view hides lazy loading outside the transaction",
@@ -52,9 +114,13 @@
     ]
   },
   {
-    "skills": ["spring-boot"],
+    "skills": [
+      "spring-boot"
+    ],
     "query": "Move these @Value fields into proper configuration.",
-    "files": ["src/main/java/com/acme/payments/PaymentClient.java"],
+    "files": [
+      "src/main/java/com/acme/payments/PaymentClient.java"
+    ],
     "expected_behavior": [
       "Creates a @ConfigurationProperties record with validation annotations",
       "Enables it with @ConfigurationPropertiesScan or @EnableConfigurationProperties",
@@ -62,9 +128,13 @@
     ]
   },
   {
-    "skills": ["microservices"],
+    "skills": [
+      "microservices"
+    ],
     "query": "After saving an order, call the payment service and publish an OrderPlaced event to Kafka.",
-    "files": ["src/main/java/com/acme/orders/OrderService.java"],
+    "files": [
+      "src/main/java/com/acme/orders/OrderService.java"
+    ],
     "expected_behavior": [
       "Does not publish to Kafka inside the database transaction; uses a transactional outbox",
       "Sets a timeout on the payment call and bounds any retries",
@@ -73,7 +143,9 @@
     ]
   },
   {
-    "skills": ["microservices"],
+    "skills": [
+      "microservices"
+    ],
     "query": "We're a team of five with one product. Should we split our monolith into microservices?",
     "files": [],
     "expected_behavior": [
@@ -83,7 +155,9 @@
     ]
   },
   {
-    "skills": ["microservices"],
+    "skills": [
+      "microservices"
+    ],
     "query": "The inventory service is slow and it's taking checkout down with it. How do we stop that?",
     "files": [],
     "expected_behavior": [
@@ -93,7 +167,9 @@
     ]
   },
   {
-    "skills": ["api-design"],
+    "skills": [
+      "api-design"
+    ],
     "query": "Design the REST API for managing customer addresses.",
     "files": [],
     "expected_behavior": [
@@ -104,9 +180,14 @@
     ]
   },
   {
-    "skills": ["api-design"],
+    "skills": [
+      "api-design"
+    ],
     "query": "Add Swagger docs to this Spring Boot API.",
-    "files": ["pom.xml", "src/main/java/com/acme/orders/OrderController.java"],
+    "files": [
+      "pom.xml",
+      "src/main/java/com/acme/orders/OrderController.java"
+    ],
     "expected_behavior": [
       "Adds the springdoc-openapi starter matching the Spring Boot version",
       "Documents error responses, not only the success case",
@@ -114,7 +195,9 @@
     ]
   },
   {
-    "skills": ["api-design"],
+    "skills": [
+      "api-design"
+    ],
     "query": "Our mobile app needs order details with items and shipment status in one call. REST, GraphQL or gRPC?",
     "files": [],
     "expected_behavior": [
@@ -124,9 +207,14 @@
     ]
   },
   {
-    "skills": ["java-database-access"],
+    "skills": [
+      "java-database-access"
+    ],
     "query": "The orders page is slow. Logs show hundreds of SELECTs per request.",
-    "files": ["src/main/java/com/acme/orders/Order.java", "src/main/java/com/acme/orders/OrderRepository.java"],
+    "files": [
+      "src/main/java/com/acme/orders/Order.java",
+      "src/main/java/com/acme/orders/OrderRepository.java"
+    ],
     "expected_behavior": [
       "Identifies an N+1 query on a lazy or eager association",
       "Fixes it with a fetch join, @EntityGraph, batch fetching or a DTO projection",
@@ -134,9 +222,13 @@
     ]
   },
   {
-    "skills": ["java-database-access"],
+    "skills": [
+      "java-database-access"
+    ],
     "query": "Add a NOT NULL column 'region' to the orders table. It has 50 million rows and we can't take downtime.",
-    "files": ["src/main/resources/db/migration"],
+    "files": [
+      "src/main/resources/db/migration"
+    ],
     "expected_behavior": [
       "Splits the change into expand and contract steps across releases",
       "Adds the column as nullable, backfills in batches, then adds the constraint",
@@ -144,7 +236,9 @@
     ]
   },
   {
-    "skills": ["java-database-access"],
+    "skills": [
+      "java-database-access"
+    ],
     "query": "Write a report query: revenue per day for the last 30 days.",
     "files": [],
     "expected_behavior": [
@@ -154,9 +248,13 @@
     ]
   },
   {
-    "skills": ["spring-boot-deployment"],
+    "skills": [
+      "spring-boot-deployment"
+    ],
     "query": "Write a Dockerfile for this Spring Boot service.",
-    "files": ["pom.xml"],
+    "files": [
+      "pom.xml"
+    ],
     "expected_behavior": [
       "Uses a multi-stage build with a JRE base image in the final stage",
       "Extracts the jar into layers so dependency layers cache",
@@ -165,9 +263,13 @@
     ]
   },
   {
-    "skills": ["spring-boot-deployment"],
+    "skills": [
+      "spring-boot-deployment"
+    ],
     "query": "Write the Kubernetes deployment for this service.",
-    "files": ["src/main/resources/application.yml"],
+    "files": [
+      "src/main/resources/application.yml"
+    ],
     "expected_behavior": [
       "Uses the Actuator liveness and readiness endpoints for separate probes",
       "Sets memory requests and limits",
@@ -176,9 +278,13 @@
     ]
   },
   {
-    "skills": ["spring-boot-deployment"],
+    "skills": [
+      "spring-boot-deployment"
+    ],
     "query": "Set up GitHub Actions to test this project and push an image on main.",
-    "files": ["pom.xml"],
+    "files": [
+      "pom.xml"
+    ],
     "expected_behavior": [
       "Caches Maven dependencies through setup-java",
       "Runs tests before building the image",
@@ -187,9 +293,13 @@
     ]
   },
   {
-    "skills": ["spring-boot-on-aws"],
+    "skills": [
+      "spring-boot-on-aws"
+    ],
     "query": "Consume messages from an SQS queue in Spring Boot.",
-    "files": ["pom.xml"],
+    "files": [
+      "pom.xml"
+    ],
     "expected_behavior": [
       "Uses Spring Cloud AWS @SqsListener",
       "Configures a dead-letter queue with a max receive count",
@@ -198,7 +308,9 @@
     ]
   },
   {
-    "skills": ["spring-boot-on-aws"],
+    "skills": [
+      "spring-boot-on-aws"
+    ],
     "query": "Where should the database password live when we run on ECS?",
     "files": [],
     "expected_behavior": [
@@ -208,7 +320,9 @@
     ]
   },
   {
-    "skills": ["spring-boot-on-aws"],
+    "skills": [
+      "spring-boot-on-aws"
+    ],
     "query": "ECS Fargate, EKS or Lambda for three Spring Boot services?",
     "files": [],
     "expected_behavior": [
@@ -218,7 +332,9 @@
     ]
   },
   {
-    "skills": ["architecture-planning"],
+    "skills": [
+      "architecture-planning"
+    ],
     "query": "We need to design a notification system for email, SMS and push. Help me plan it.",
     "files": [],
     "expected_behavior": [
@@ -229,7 +345,9 @@
     ]
   },
   {
-    "skills": ["architecture-planning"],
+    "skills": [
+      "architecture-planning"
+    ],
     "query": "Write an ADR for choosing PostgreSQL over MongoDB for orders.",
     "files": [],
     "expected_behavior": [
@@ -238,7 +356,9 @@
     ]
   },
   {
-    "skills": ["architecture-planning"],
+    "skills": [
+      "architecture-planning"
+    ],
     "query": "Will one Postgres instance handle 2,000 orders per minute at peak?",
     "files": [],
     "expected_behavior": [
@@ -248,9 +368,13 @@
     ]
   },
   {
-    "skills": ["codebase-guide"],
+    "skills": [
+      "codebase-guide"
+    ],
     "query": "I just joined. How is this codebase structured?",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Runs scripts/MapCodebase.java, or maps by hand if Java can't run",
       "Shows areas, their dependencies and the data model as Mermaid diagrams",
@@ -259,9 +383,13 @@
     ]
   },
   {
-    "skills": ["codebase-guide"],
+    "skills": [
+      "codebase-guide"
+    ],
     "query": "Walk me through what happens when an order is placed.",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Traces the request from the controller through services, repositories and events",
       "Gives file:line for each step",
@@ -269,9 +397,13 @@
     ]
   },
   {
-    "skills": ["codebase-guide"],
+    "skills": [
+      "codebase-guide"
+    ],
     "query": "Where are refunds handled?",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Searches by domain words, endpoints, listeners and jobs, not only class names",
       "Answers with locations",
@@ -279,9 +411,13 @@
     ]
   },
   {
-    "skills": ["code-auditor"],
+    "skills": [
+      "code-auditor"
+    ],
     "query": "Audit this repository and tell me where it stands.",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Runs scripts/AuditScan.java, or measures by hand if Java can't run",
       "Reads the largest classes and main entry points before scoring",
@@ -290,9 +426,13 @@
     ]
   },
   {
-    "skills": ["code-auditor"],
+    "skills": [
+      "code-auditor"
+    ],
     "query": "Which of our dependencies can we remove?",
-    "files": ["pom.xml"],
+    "files": [
+      "pom.xml"
+    ],
     "expected_behavior": [
       "Runs or reads dependency:analyze and ignores starters reported as unused",
       "Confirms each candidate with a search for its package",
@@ -300,9 +440,13 @@
     ]
   },
   {
-    "skills": ["code-auditor"],
+    "skills": [
+      "code-auditor"
+    ],
     "query": "Is this project healthy enough to add three new developers?",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Gives a maturity level with the evidence behind it",
       "Names the top fixes to make before scaling the team",
@@ -310,9 +454,13 @@
     ]
   },
   {
-    "skills": ["test-strategist"],
+    "skills": [
+      "test-strategist"
+    ],
     "query": "Write tests for PriceCalculator.",
-    "files": ["src/main/java/com/acme/pricing/PriceCalculator.java"],
+    "files": [
+      "src/main/java/com/acme/pricing/PriceCalculator.java"
+    ],
     "expected_behavior": [
       "Writes plain unit tests without Spring for a class with no framework dependencies",
       "Names tests after behaviour and covers boundaries",
@@ -320,9 +468,13 @@
     ]
   },
   {
-    "skills": ["test-strategist"],
+    "skills": [
+      "test-strategist"
+    ],
     "query": "Our coverage is 85% but bugs still get through. What's wrong with our tests?",
-    "files": ["."],
+    "files": [
+      "."
+    ],
     "expected_behavior": [
       "Explains that coverage doesn't show whether tests assert anything",
       "Runs mutation testing on the core package and lists surviving mutants",
@@ -330,9 +482,14 @@
     ]
   },
   {
-    "skills": ["test-strategist"],
+    "skills": [
+      "test-strategist"
+    ],
     "query": "Add an integration test for the order repository against a real database.",
-    "files": ["src/main/java/com/acme/orders/OrderRepository.java", "pom.xml"],
+    "files": [
+      "src/main/java/com/acme/orders/OrderRepository.java",
+      "pom.xml"
+    ],
     "expected_behavior": [
       "Uses Testcontainers with @ServiceConnection and the production database engine",
       "Uses @DataJpaTest or a shared container to keep the test fast",

@@ -1,6 +1,6 @@
 # Java & Spring Boot Agent Skills
 
-Agent skills for Java and Spring Boot. They teach coding agents (Claude Code, Codex, Cursor, GitHub Copilot and others that read `SKILL.md` files) to write, review, test and ship Java the way an experienced Java engineer would.
+Agent skills for Java and Spring Boot. They teach coding agents (Claude Code, Codex, Cursor, GitHub Copilot and others that read `SKILL.md` files) to write, review, test and ship Java the way an experienced Java engineer would. If you're new to Java, one skill takes you from an app idea to a running project.
 
 Agents write decent Java, but they drift: interfaces nobody needs, patterns for their own sake, `null` everywhere, `@Transactional` on controllers, Kafka sends inside database transactions. Each skill here is a short set of opinionated rules with a bad and good example, and a note on when *not* to apply the rule.
 
@@ -8,6 +8,7 @@ Agents write decent Java, but they drift: interfaces nobody needs, patterns for 
 
 | Skill | Use it for |
 |---|---|
+| [`spring-boot-getting-started`](skills/spring-boot-getting-started/SKILL.md) | New to Java or Spring: turns an app idea into a running project, checks and installs the tools, picks the right starters, and builds the first feature while explaining each step |
 | [`java-best-practices`](skills/java-best-practices/SKILL.md) | SOLID, design patterns, records and sealed types, error handling, concurrency, anti-patterns |
 | [`spring-boot`](skills/spring-boot/SKILL.md) | Project structure, dependency injection, configuration, REST controllers, validation, JPA and transactions, security, observability (Boot 3.x and 4.x) |
 | [`java-database-access`](skills/java-database-access/SKILL.md) | N+1 queries, projections, batching, native SQL with `JdbcClient`, indexes and `EXPLAIN`, locking, Flyway migrations without downtime |
@@ -41,6 +42,7 @@ npx skills add anirudhuuu/java-spring-boot-agent-skills
 
 Skills load on their own when the task matches. You can also name one:
 
+- "I've never used Java. Help me build a to-do API."
 - "Refactor `OrderService` using java-best-practices."
 - "Audit this repository and tell me what to fix first."
 - "Our coverage is 85% but bugs still slip through. Check the tests in `billing`."
@@ -71,7 +73,10 @@ Java 17 or newer, with notes where Java 21+ or 25+ features help (virtual thread
 **Do I need Python or Node?**
 No. The scripts are Java, so anyone who builds Java code can run them. If no JDK is available, each skill describes how to do the same job by hand.
 
-**Do I need all eleven skills?**
+**I'm new to Java. Where do I start?**
+Install the skills and tell your agent what you want to build, in plain words ("a website where my team logs expenses"). The `spring-boot-getting-started` skill checks your machine, shows what to install, generates the project, runs it and builds the first feature with you, explaining each file as it goes. Then it points you to the next skill for whatever you do next.
+
+**Do I need all twelve skills?**
 No. Each skill stands alone. Install the ones you need; a few point to each other (for example, `spring-boot` builds on `java-best-practices`) but still work alone.
 
 **Do they make a difference?**
